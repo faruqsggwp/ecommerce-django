@@ -1,0 +1,98 @@
+{% extends 'ecom/customer_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+.panel-title {display: inline;font-weight: bold;}
+.checkbox.pull-right { margin: 0; }
+.pl-ziro { padding-left: 0px; }
+</style>
+
+<br><br>
+<center><b><big>Pembayaran</big></b></</center>
+<br><br>
+
+<div class="container" style="text-align:center; padding-left:300px;">
+    <div class="row">
+        <div class="col-xs-12 col-md-4" style="height:auto; width:600px;">
+            
+            <div class="panel panel-default">
+                
+                <div class="panel-heading">
+                    <h3 class="panel-title">Payment Details</h3>
+                </div>
+
+                <div class="panel-body">
+
+                    <h4>Total Pembayaran</h4>
+                    <h3 style="color:green;">Rp {{ total }}</h3>
+
+                    <hr>
+
+                    <h4>Pilih Metode Pembayaran</h4>
+
+                    <form>
+                        <div class="radio">
+                            <label><input type="radio" name="payment" checked> Transfer Bank</label>
+                        </div>
+
+                        <div class="radio">
+                            <label><input type="radio" name="payment"> QRIS</label>
+                        </div>
+
+                        <div class="radio">
+                            <label><input type="radio" name="payment"> WhatsApp</label>
+                        </div>
+                    </form>
+
+                    <hr>
+
+                    <!-- TRANSFER -->
+                    <div>
+                        <h4>Transfer Bank</h4>
+                        <p><b>BCA:</b> 6760706742</p>
+                        <p><b>Atas Nama:</b> Faruq Store</p>
+                    </div>
+
+                    <hr>
+
+                    <!-- QRIS -->
+                    <div>
+                        <h4>QRIS</h4>
+                        <img src="{% static 'images/QRIS.jpeg' %}" width="200">
+                        <p>Scan QR untuk pembayaran</p>
+                    </div>
+
+                    <hr>
+
+                    <!-- WHATSAPP -->
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <a href="https://wa.me/6282110230648" target="_blank" class="btn btn-success">
+                            Chat Admin
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <ul class="nav nav-pills nav-stacked">
+                <li class="active">
+                    <a href="#">
+                        <span class="badge pull-right">Rp {{ total }}</span> Final Payment
+                    </a>
+                </li>
+            </ul>
+
+            <br/>
+
+            <a href="/payment-success" class="btn btn-success btn-lg btn-block">
+                Konfirmasi Pembayaran
+            </a>
+
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
